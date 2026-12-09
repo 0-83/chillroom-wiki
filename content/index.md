@@ -3,6 +3,9 @@ title: ChillRoom Wiki
 ---
 # ChillRoom Wiki
 Добро пожаловать в "ChillRoom" — Minecraft-сервер, где каждый найдёт чем заняться.
+
+<span class="count" id="ny-count"></span>
+
 ## Разделы
 
 - **[[📌Правила]]**
