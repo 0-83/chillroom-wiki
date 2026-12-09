@@ -16,7 +16,7 @@ import Footer from "./Footer"
 import DesktopOnly from "./DesktopOnly"
 import MobileOnly from "./MobileOnly"
 import RecentNotes from "./RecentNotes"
-import Show from "./Snow"
+import Snow from "./Snow"
 
 export {
   ArticleTitle,
