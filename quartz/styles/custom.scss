@@ -1,495 +1,233 @@
-/* ==========================================
-   1. ФОН
-   ========================================== */
+:root {
+  --ny-berry: #e5484d;
+  --ny-pine: #1f7a55;
+  --ny-gold: #ffc857;
+  --ny-ice: #8fd3ff;
+  --ny-glow: #dff1ff;
+}
+:root[saved-theme="dark"] {
+  --ny-glow: #16284a;
+}
 
+// ---------- Общее ----------
 body {
-  background-color: #0d1117;
-  background-image: url('/static/background.png');
-  background-size: cover;
-  background-position: center center;
-  background-attachment: fixed;
-  color: #f0e9dd !important;
+  padding-top: 18px; // место под гирлянду
+  background: radial-gradient(1200px 500px at 50% -10%, var(--ny-glow) 0%, transparent 70%), var(--light);
+}
+::selection { background: var(--ny-gold); color: #3a2a00; }
+html { scrollbar-color: var(--ny-gold) transparent; scrollbar-width: thin; }
+
+h1, h2, h3, h4, h5, h6, .page-title, .page-title a {
+  font-family: var(--headerFont), "Pixelify Sans", monospace;
+  letter-spacing: 0.01em;
 }
 
-/* ==========================================
-   1.1. ГЛОБАЛЬНЫЙ МОЛОЧНЫЙ ТЕКСТ (БЕЗ ОБВОДКИ)
-   ========================================== */
-
-body,
-article,
-p,
-li,
-span,
-div,
-td,
-th,
-h1, h2, h3, h4, h5, h6,
-a, strong, em, i, b {
-  color: #f0e9dd !important;
-  -webkit-text-stroke: 0 !important;
+// ---------- Гирлянда ----------
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 18px;
+  z-index: 1000;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10px 9px, var(--ny-berry) 0 4px, transparent 5px) 0 0 / 60px 18px,
+    radial-gradient(circle at 30px 9px, var(--ny-gold) 0 4px, transparent 5px) 0 0 / 60px 18px,
+    radial-gradient(circle at 50px 9px, var(--ny-ice) 0 4px, transparent 5px) 0 0 / 60px 18px,
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0 2px, transparent 2px);
+  filter: drop-shadow(0 0 4px rgba(255, 200, 87, 0.7));
+  animation: ny-twinkle 2.4s ease-in-out infinite alternate;
 }
+@keyframes ny-twinkle { from { opacity: 0.65; } to { opacity: 1; } }
 
-/* ==========================================
-   2. УБИРАЕМ ЛИШНИЕ ФОНЫ И РАМКИ
-   ========================================== */
+// ---------- Снегопад (элементы создаёт компонент Snow) ----------
+#snow {
+  position: fixed;
+  inset: 0;
+  z-index: 997;
+  pointer-events: none;
+  overflow: hidden;
 
-article,
-.sidebar,
-.page-header,
-footer,
-.center,
-.page {
-  background: transparent !important;
-  backdrop-filter: none !important;
-  box-shadow: none !important;
-  border: none !important;
+  i {
+    position: absolute;
+    top: -2rem;
+    font-style: normal;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 0 3px #7fb6dc, 0 0 6px rgba(127, 182, 220, 0.8);
+    animation-name: ny-fall, ny-sway;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+    animation-direction: normal, alternate;
+  }
 }
+@keyframes ny-fall { from { transform: translateY(0) rotate(0); } to { transform: translateY(112vh) rotate(360deg); } }
+@keyframes ny-sway { from { translate: -14px 0; } to { translate: 14px 0; } }
 
-h1, h2, h3, h4, h5, h6,
-.article-title,
-button#toc h3,
-hr,
-th {
-  border-bottom: none !important;
-  border-top: none !important;
-  border-left: none !important;
-  border-right: none !important;
-}
-
-hr {
-  display: none !important;
-}
-
-/* ==========================================
-   3. СКРЫВАЕМ СТАРЫЙ ЗАГОЛОВОК ("index")
-   ========================================== */
-
-h1.article-title {
-  display: none !important;
-}
-
-/* ==========================================
-   4. ЗАГОЛОВОК + ДАТА ПОД НИМ
-   ========================================== */
-
-.page-header .popover-hint {
-  display: flex !important;
-  flex-direction: column-reverse !important;
-}
-
-.page-header .popover-hint .content-meta {
-  order: 1 !important;
-  margin-top: 0 !important;
-  margin-bottom: 0.3rem !important;
-  color: rgba(240, 233, 221, 0.7) !important;
-  font-size: 0.85rem !important;
-  text-shadow: 0 0 3px rgba(0, 0, 0, 0.9) !important;
-}
-
-/* ==========================================
-   5. ВСЕ ЗАГОЛОВКИ (МОЛОЧНЫЕ, ПОЛОСКА ГОЛУБАЯ)
-   ========================================== */
-
-h1:not(.article-title),
-h2,
-h3 {
-  position: relative !important;
-  font-size: 1.8rem !important;
-  font-weight: 700 !important;
-  background: none !important;
-  -webkit-background-clip: initial !important;
-  -webkit-text-fill-color: #f0e9dd !important;
-  background-clip: initial !important;
-  color: #f0e9dd !important;
-  text-shadow: 0 0 3px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.7) !important;
-  -webkit-text-stroke: 0 !important;
-  border-bottom: none !important;
-  padding-bottom: 0.5rem !important;
-  margin-top: 2rem !important;
-  margin-bottom: 1.5rem !important;
-  display: block !important;
-}
-
-h1:not(.article-title)::after,
-h2::after,
-h3::after {
-  content: '' !important;
-  display: block !important;
-  position: absolute !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 3px !important;
-  background: linear-gradient(90deg, #49AAFF 0%, #428BE4 100%) !important;
-  border-radius: 2px !important;
-  opacity: 0.8 !important;
-}
-
-/* ==========================================
-   5.1. УБИРАЕМ ОБВОДКУ У КОДА И КОМАНД
-   ========================================== */
-
-code,
-pre,
-kbd,
-samp {
-  background: transparent !important;
-  background-color: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  outline: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  color: #49AAFF !important;
-  font-weight: 600 !important;
-  -webkit-text-stroke: 0 !important;
-  text-shadow: 0 0 3px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.7) !important;
-}
-
-pre > code {
-  color: #f0e9dd !important;
-}
-
-/* Убираем фон и рамки у блоков кода внутри pre */
-pre {
-  padding: 0 !important;
-  overflow-x: visible !important;
-}
-
-/* ==========================================
-   6. КАРТОЧКИ (ТОЛЬКО НА ГЛАВНОЙ)
-   ========================================== */
-
-body[data-slug="index"] article > ul {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important;
-  gap: 0.8rem !important;
-  padding: 0 !important;
-  margin: 1.5rem 0 !important;
-  list-style: none !important;
-}
-
-body[data-slug="index"] article > ul > li {
-  background: rgba(0, 60, 90, 0.35) !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  border: 1px solid rgba(73, 170, 255, 0.2) !important;
-  border-radius: 12px !important;
-  padding: 1.2rem 1.5rem !important;
-  margin: 0 !important;
-  list-style: none !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
-  transition: all 0.3s ease !important;
-  position: relative !important; /* ВАЖНО ДЛЯ КЛИКА */
-  overflow: hidden !important;
-  text-align: center !important;
-  cursor: pointer !important;
-}
-
-body[data-slug="index"] article > ul > li::before {
-  content: '' !important;
-  display: block !important;
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 4px !important;
-  background: linear-gradient(90deg, #49AAFF 0%, #428BE4 100%) !important;
-  opacity: 0.5 !important;
-  transition: opacity 0.3s ease !important;
-}
-
-body[data-slug="index"] article > ul > li:hover {
-  transform: translateY(-3px) !important;
-  background: rgba(0, 80, 110, 0.5) !important;
-  border-color: rgba(73, 170, 255, 0.4) !important;
-  box-shadow: 0 6px 20px rgba(73, 170, 255, 0.2) !important;
-}
-
-body[data-slug="index"] article > ul > li:hover::before {
-  opacity: 1 !important;
-}
-
-/* Ссылка внутри карточки */
-body[data-slug="index"] article > ul > li a {
-  background-color: transparent !important;
-  background: none !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  box-shadow: none !important;
-  color: #f0e9dd !important;
-  font-weight: 600 !important;
-  font-size: 1.1rem !important;
-  text-decoration: none !important;
-  text-shadow: 0 0 3px rgba(0, 0, 0, 0.95) !important;
-  display: block !important;
-  position: relative !important;
-  z-index: 2 !important;
-}
-
-body[data-slug="index"] article > ul > li a:hover {
-  color: #49AAFF !important;
-  background: none !important;
-}
-
-/* РАСТЯГИВАЕМ ССЫЛКУ НА ВСЮ КАРТОЧКУ */
-body[data-slug="index"] article > ul > li a::after {
-  content: '' !important;
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  z-index: 1 !important;
-}
-/* ==========================================
-   7. СТРАНИЦА АДМИН-КОМАНД (БЕЗ КАРТОЧЕК)
-   ========================================== */
-
-body[data-slug="admin-commands"] article ul {
-  display: block !important;
-  list-style: none !important;
-  padding: 0 !important;
-  margin: 1rem 0 !important;
-}
-
-body[data-slug="admin-commands"] article li {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-  padding: 0.3rem 0 !important;
-  margin: 0 !important;
-  list-style: none !important;
-  color: #f0e9dd !important;
-}
-
-body[data-slug="admin-commands"] article li::before {
-  display: none !important;
-  content: none !important;
-}
-
-/* ==========================================
-   8. ЗАГОЛОВОК В САЙДБАРЕ (МОЛОЧНЫЙ)
-   ========================================== */
-
+// ---------- Название сайта ----------
 .page-title a {
-  font-size: 1.6rem !important;
-  font-weight: 700 !important;
-  background: none !important;
-  -webkit-background-clip: initial !important;
-  -webkit-text-fill-color: #f0e9dd !important;
-  background-clip: initial !important;
-  color: #f0e9dd !important;
-  text-shadow: 0 0 3px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.7) !important;
-  -webkit-text-stroke: 0 !important;
+  color: var(--secondary);
+  text-shadow: 0 0 12px rgba(255, 200, 87, 0.35);
+  &::before { content: "🎄 "; }
 }
 
-/* ==========================================
-   9. ПОИСК
-   ========================================== */
-
-.search > #search-icon {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(73, 170, 255, 0.15) !important;
-  border-radius: 8px !important;
-  backdrop-filter: blur(4px);
-  color: #f0e9dd !important;
+// ---------- Заголовки ----------
+article > h1,
+.article-title {
+  color: var(--secondary);
+  padding-bottom: 0.4rem;
+  border-bottom: 3px dashed var(--ny-gold);
 }
+article h2 { color: var(--tertiary); }
+article h2::before { content: "★"; margin-right: 0.5rem; color: var(--ny-gold); font-size: 0.8em; }
 
-/* ==========================================
-   10. ФУТЕР
-   ========================================== */
+// ---------- Ссылки и боковое меню ----------
+a.internal { transition: background-color 0.2s ease, color 0.2s ease; }
+.explorer a { position: relative; transition: padding 0.15s; }
+.explorer a:hover { padding-left: 1.2rem; }
+.explorer a:hover::after { content: "❄"; position: absolute; left: 0.3rem; top: 0.25rem; font-size: 0.75rem; color: var(--ny-ice); }
+.search > .search-button { border-radius: 10px; border: 2px solid var(--lightgray); }
 
-footer {
-  text-align: center;
-  opacity: 0.7;
-  font-size: 0.8rem;
-  padding: 2rem 0 !important;
-  background: transparent !important;
-  border: none !important;
-  backdrop-filter: none !important;
-  color: #f0e9dd !important;
-}
+// ---------- Шапка с ёлкой (разметка лежит в index.md) ----------
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1.2rem 1.6rem;
+  margin: 0 0 1.2rem;
+  border: 2px solid var(--lightgray);
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(420px 170px at 85% 0%, rgba(143, 211, 255, 0.45), transparent 70%),
+    radial-gradient(380px 150px at 5% 110%, rgba(31, 122, 85, 0.35), transparent 70%),
+    radial-gradient(300px 120px at 50% -20%, rgba(229, 72, 77, 0.18), transparent 70%);
 
-footer hr {
-  display: none !important;
-}
+  > * { position: relative; z-index: 1; }
 
-footer p {
-  margin: 0 !important;
-  color: #f0e9dd !important;
-}
-
-footer a {
-  color: #49AAFF !important;
-  text-decoration: none !important;
-  text-shadow: 0 0 3px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.7) !important;
-}
-
-footer a:hover {
-  color: #428BE4 !important;
-}
-
-/* ==========================================
-   11. ЦВЕТА РЕДКОСТИ ЗАЧАРОВАНИЙ (ЯРКИЕ)
-   ========================================== */
-
-.rarity-common {
-  color: #d4d4d4 !important;
-  font-weight: 700 !important;
-  text-shadow: 
-    0 0 4px rgba(0, 0, 0, 1),
-    0 0 8px rgba(0, 0, 0, 0.8) !important;
-}
-
-.rarity-rare {
-  color: #8ba4ff !important;
-  font-weight: 700 !important;
-  text-shadow: 
-    0 0 4px rgba(0, 0, 0, 1),
-    0 0 8px rgba(0, 0, 0, 0.8) !important;
-}
-
-.rarity-epic {
-  color: #ff7bff !important;
-  font-weight: 700 !important;
-  text-shadow: 
-    0 0 4px rgba(0, 0, 0, 1),
-    0 0 8px rgba(0, 0, 0, 0.8) !important;
-}
-
-.rarity-legendary {
-  color: #ffcc80 !important;
-  font-weight: 800 !important;
-  text-shadow: 
-    0 0 4px rgba(0, 0, 0, 1),
-    0 0 8px rgba(0, 0, 0, 0.8),
-    0 0 12px rgba(255, 204, 128, 0.5) !important;
-}
-
-/* ==========================================
-   12. УБИРАЕМ ОГЛАВЛЕНИЕ В САЙДБАРЕ
-   ========================================== */
-
-button#toc h3,
-#toc h3,
-.toc h3 {
-  display: none !important;
-}
-
-.toc.desktop-only,
-.toc {
-  display: none !important;
-}
-
-#toc-content,
-#toc-content ul,
-#toc-content li,
-#toc-content a {
-  display: none !important;
-}
-
-/* ==========================================
-   13. МОБИЛЬНАЯ АДАПТАЦИЯ
-   ========================================== */
-
-@media all and (max-width: 768px) {
-  h1:not(.article-title),
-  h2,
-  h3 {
-    font-size: 1.5rem !important;
+  // звёзды
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: ny-twinkle 3s ease-in-out infinite alternate;
+    background-image:
+      radial-gradient(1.5px 1.5px at 18% 22%, rgba(255, 200, 87, 0.95) 50%, transparent 52%),
+      radial-gradient(1.5px 1.5px at 42% 14%, rgba(255, 200, 87, 0.8) 50%, transparent 52%),
+      radial-gradient(2px 2px at 63% 30%, rgba(255, 200, 87, 0.9) 50%, transparent 52%),
+      radial-gradient(1.5px 1.5px at 78% 12%, rgba(255, 200, 87, 0.8) 50%, transparent 52%),
+      radial-gradient(1.5px 1.5px at 90% 40%, rgba(255, 200, 87, 0.9) 50%, transparent 52%),
+      radial-gradient(1.5px 1.5px at 30% 78%, rgba(255, 200, 87, 0.7) 50%, transparent 52%);
   }
-
-  .page-title a {
-    font-size: 1.2rem !important;
+  // месяц
+  &::after {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    right: 1.4rem;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    box-shadow: inset -9px -3px 0 0 #ffe9a8;
+    filter: drop-shadow(0 0 8px rgba(255, 233, 168, 0.6));
   }
-
-  body:not([data-slug="admin-commands"]) article > ul {
-    grid-template-columns: 1fr !important;
-  }
-
-  table {
-    display: block !important;
-    width: 100% !important;
-    overflow-x: auto !important;
-    white-space: nowrap !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
-
-  th, td {
-    white-space: nowrap !important;
-    padding: 0.4rem 0.8rem !important;
-    font-size: 0.8rem !important;
-    color: #f0e9dd !important;
-    text-shadow: 0 0 3px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.7) !important;
-  }
-
-  th {
-    font-size: 0.75rem !important;
-  }
-
-  .page > #quartz-body .sidebar,
-  .page > #quartz-body .sidebar.left,
-  .page > #quartz-body .sidebar.right {
-    background: transparent !important;
-    background-color: transparent !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    box-shadow: none !important;
-  }
-
-  ul.overflow::after,
-  ol.overflow::after {
-    display: none !important;
-    content: none !important;
-    background: none !important;
-    height: 0 !important;
-    opacity: 0 !important;
-  }
-
-  .page > #quartz-body .sidebar.left,
-  .page > #quartz-body .sidebar.right {
-    height: auto !important;
-    max-height: fit-content !important;
-  }
-  /* ==========================================
-   15. ЧИТАЕМЫЕ НАЗВАНИЯ ЗАЧАРОВАНИЙ
-   ========================================== */
-
-table td:first-child {
-  font-weight: 700 !important;
-  font-size: 1.1rem !important;
-  color: #ffffff !important;
-  text-shadow: 
-    0 0 4px rgba(0, 0, 0, 1),
-    0 0 8px rgba(0, 0, 0, 0.8),
-    0 0 12px rgba(0, 0, 0, 0.6) !important;
-  letter-spacing: 0.02em !important;
+}
+.tree {
+  width: 96px;
+  height: auto;
+  flex: none;
+  filter: drop-shadow(0 0 10px rgba(255, 200, 87, 0.4));
+  .orn { animation: ny-twinkle 1.6s ease-in-out infinite alternate; }
+  .orn:nth-of-type(2n) { animation-delay: 0.5s; }
+  .orn:nth-of-type(3n) { animation-delay: 1s; }
+}
+.count {
+  display: inline-block;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  background: var(--ny-gold);
+  color: #3a2a00;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 0 14px rgba(255, 200, 87, 0.5);
 }
 
-table td span,
-table td font,
-table td .rarity-common,
-table td .rarity-rare,
-table td .rarity-epic,
-table td .rarity-legendary {
-  font-weight: 700 !important;
-  color: #ffffff !important;
-  text-shadow: 
-    0 0 4px rgba(0, 0, 0, 1),
-    0 0 8px rgba(0, 0, 0, 0.8) !important;
-  opacity: 1 !important;
-  filter: none !important;
-}
-   /* ==========================================
-   16. КНОПКА СМЕНЫ ТЕМЫ
-   ========================================== */
+// ---------- Карточки разделов с сугробами (только на главной) ----------
+body[data-slug="index"] article > ul {
+  list-style: none;
+  padding: 0;
+  margin: 1.6rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1.7rem 0.75rem; // большой отступ между рядами, чтобы сугроб не наползал на карточку выше
 
-.darkmode {
-  display: none !important;
+  > li {
+    position: relative;
+    margin: 0;
+    padding: 1.45rem 1rem 0.85rem;
+    border: 2px solid var(--lightgray);
+    border-left: 6px solid var(--ny-berry);
+    border-radius: 10px;
+    background: var(--light);
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:nth-child(3n + 2) { border-left-color: var(--ny-pine); }
+    &:nth-child(3n) { border-left-color: var(--ny-gold); }
+
+    &:hover {
+      transform: translateY(-3px);
+      border-color: var(--ny-gold);
+      box-shadow: 0 6px 18px rgba(255, 200, 87, 0.25);
+    }
+
+    // сугроб
+    &::before {
+      content: "";
+      position: absolute;
+      top: -15px;
+      left: -5px;
+      width: calc(100% + 10px);
+      height: 24px;
+      pointer-events: none;
+      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='white'/><stop offset='.6' stop-color='rgb(238,247,254)'/><stop offset='1' stop-color='rgb(188,220,242)'/></linearGradient></defs><path d='M0 26V21C5 18 13 16 22 15C30 9 42 6 56 9C66 4 84 2 100 6C113 1 131 2 143 7C157 5 173 9 183 14C193 15 200 18 200 26Z' fill='url(%23g)'/><path d='M12 22C40 19 70 21 100 18C130 21 160 19 190 22' fill='none' stroke='rgb(196,224,243)' stroke-width='1.2' stroke-linecap='round' opacity='.7'/></svg>") center bottom / 100% 100% no-repeat;
+      filter: drop-shadow(0 2px 2px rgba(40, 90, 140, 0.25));
+    }
+
+    a.internal { display: block; font-weight: 600; background: transparent; padding: 0; }
+  }
 }
+
+// ---------- Цитаты, код ----------
+pre { border-radius: 10px; border: 1px solid var(--lightgray); }
+blockquote { border-left: 4px solid var(--ny-pine); border-radius: 0 8px 8px 0; }
+
+// ---------- Подвал с сугробом ----------
+footer::before {
+  content: "🎁 С Новым годом, ChillRoom! ✨";
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--secondary);
+}
+footer::after {
+  content: "";
+  display: block;
+  height: 52px;
+  margin: 1.5rem -1rem -2rem;
+  background:
+    radial-gradient(circle at 45px 62px, #fff 0 52px, transparent 53px) 0 0 / 130px 52px repeat-x,
+    radial-gradient(circle at 70px 70px, #cfe6f7 0 58px, transparent 59px) 55px 4px / 170px 52px repeat-x;
+}
+
+// ---------- Мобильные и доступность ----------
+@media (max-width: 800px) {
+  #snow i:nth-child(n + 50) { display: none; }
+  .hero { padding: 1rem; gap: 1rem; }
+  .tree { width: 72px; }
+  .page-title { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, .hero::before, .tree .orn { animation: none; }
+  #snow { display: none; }
 }
