@@ -1,18 +1,20 @@
-// ChillRoom Wiki — новогодняя тема «как на скриншоте»
-// Картинки: quartz/static/xmas/*.svg  ->  /static/xmas/*.svg
+// ChillRoom Wiki — новогодняя тема «как на скриншоте» (v2)
+// Нужна только папка quartz/static/xmas/ (cap.svg больше не нужен — шапка зашита ниже)
 $x: "/static/xmas";
+
+// Снежная шапка (встроенная картинка, не требует загрузки файла)
+$cap: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 56' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='white'/><stop offset='.55' stop-color='rgb(240,246,255)'/><stop offset='1' stop-color='rgb(184,203,232)'/></linearGradient></defs><path d='M0 40C0 30 6 24 16 24C20 12 38 8 50 16C58 4 84 2 96 14C106 6 126 4 138 14C150 8 172 10 180 22C192 22 200 30 200 40C200 50 190 52 184 46C178 54 164 54 158 46C150 54 134 52 128 44C120 52 104 50 98 44C90 52 72 52 66 44C58 52 42 52 36 46C28 52 12 52 8 46C2 50 0 46 0 40Z' fill='url(%23g)'/></svg>");
 
 :root {
   --ny-berry: #ff4757;
   --ny-pine: #35d07f;
   --ny-gold: #ffd23f;
   --ny-ice: #5ad1ff;
-  --ny-glow: #dff1ff;
   --ny-panel: #151a2e;
   --ny-line: #2a3350;
 }
-:root[saved-theme="dark"] {
-  --ny-glow: #16284a;
+// повышенная специфичность, чтобы перебить цвета Quartz
+html[saved-theme="dark"]:root {
   --light: #0a0e1f;
   --lightgray: #2a3350;
   --gray: #8b97b8;
@@ -31,14 +33,13 @@ h1, h2, h3, h4, h5, h6, .page-title, .page-title a {
   letter-spacing: 0.02em;
 }
 
-// ---------- Ночное небо (тёмная тема) ----------
+// ---------- Ночное небо и сцена (тёмная тема) ----------
 :root[saved-theme="dark"] {
   background: linear-gradient(180deg, #090d1f 0%, #11193a 45%, #1c2d54 100%) fixed;
   min-height: 100%;
-
   body { background: transparent; }
 
-  // луна, звёзды, пиксельные снежинки
+  // луна, звёзды, снежинки
   body::after {
     content: "";
     position: fixed;
@@ -47,34 +48,34 @@ h1, h2, h3, h4, h5, h6, .page-title, .page-title a {
     pointer-events: none;
     image-rendering: pixelated;
     background:
-      url("#{$x}/moon.svg") no-repeat right 6% top 90px / 110px 110px,
-      url("#{$x}/star.svg") no-repeat right 22% top 120px / 28px 28px,
-      url("#{$x}/star.svg") no-repeat right 4% top 150px / 28px 28px,
-      url("#{$x}/star.svg") no-repeat right 16% top 330px / 28px 28px,
-      url("#{$x}/star.svg") no-repeat right 28% top 420px / 28px 28px,
-      url("#{$x}/flake-lg.svg") no-repeat right 25% top 230px / 54px 54px,
-      url("#{$x}/flake-lg.svg") no-repeat right 8% top 280px / 54px 54px,
-      url("#{$x}/flake-lg.svg") no-repeat right 20% top 500px / 54px 54px,
-      url("#{$x}/flake-lg.svg") no-repeat right 4% top 500px / 54px 54px;
+      url("#{$x}/moon.svg") no-repeat left 83.7vw top 100px / clamp(70px, 4.5vw, 120px) auto,
+      url("#{$x}/star.svg") no-repeat left 74.8vw top 155px / clamp(18px, 1.1vw, 30px) auto,
+      url("#{$x}/star.svg") no-repeat left 95.3vw top 205px / clamp(18px, 1.1vw, 30px) auto,
+      url("#{$x}/star.svg") no-repeat left 80.7vw top 405px / clamp(18px, 1.1vw, 30px) auto,
+      url("#{$x}/star.svg") no-repeat left 68.8vw top 485px / clamp(18px, 1.1vw, 30px) auto,
+      url("#{$x}/flake-lg.svg") no-repeat left 70.9vw top 265px / clamp(34px, 2.1vw, 56px) auto,
+      url("#{$x}/flake-lg.svg") no-repeat left 92.1vw top 345px / clamp(34px, 2.1vw, 56px) auto,
+      url("#{$x}/flake-lg.svg") no-repeat left 77.4vw top 540px / clamp(34px, 2.1vw, 56px) auto,
+      url("#{$x}/flake-lg.svg") no-repeat left 88.4vw top 540px / clamp(34px, 2.1vw, 56px) auto;
     animation: ny-twinkle 3s ease-in-out infinite alternate;
   }
 
-  // сцена внизу: сугроб, снеговик, крипер, леденцы, ёлка
+  // сугроб, снеговик, крипер, леденцы, ёлка — размеры привязаны к ширине окна
   &::after {
     content: "";
     position: fixed;
     inset: auto 0 0 0;
-    height: 300px;
+    height: clamp(260px, 28vw, 700px);
     z-index: 0;
     pointer-events: none;
     image-rendering: pixelated;
     background:
-      url("#{$x}/tree.svg") no-repeat right 7% bottom 36px / 190px 230px,
-      url("#{$x}/candy.svg") no-repeat right 25% bottom 40px / 48px 78px,
-      url("#{$x}/candy.svg") no-repeat right 29% bottom 40px / 48px 78px,
-      url("#{$x}/creeper.svg") no-repeat right 36% bottom 40px / 96px 128px,
-      url("#{$x}/snowman.svg") no-repeat left 4% bottom 40px / 80px 136px,
-      url("#{$x}/hill.svg") no-repeat 0 100% / 100% 150px;
+      url("#{$x}/tree.svg") no-repeat right 11vw bottom clamp(24px, 3.2vw, 90px) / clamp(150px, 17.5vw, 470px) auto,
+      url("#{$x}/candy.svg") no-repeat left 56.5vw bottom clamp(24px, 3.2vw, 90px) / clamp(34px, 2.5vw, 66px) auto,
+      url("#{$x}/candy.svg") no-repeat left 60.3vw bottom clamp(24px, 3.2vw, 90px) / clamp(34px, 2.5vw, 66px) auto,
+      url("#{$x}/creeper.svg") no-repeat left 50vw bottom clamp(24px, 3.2vw, 90px) / clamp(60px, 4.6vw, 124px) auto,
+      url("#{$x}/snowman.svg") no-repeat left 6vw bottom clamp(24px, 3.2vw, 90px) / clamp(52px, 4.6vw, 124px) auto,
+      url("#{$x}/hill.svg") no-repeat 0 100% / 100% clamp(90px, 6vw, 170px);
   }
 }
 #quartz-root { position: relative; z-index: 1; padding-top: 52px; }
@@ -84,16 +85,16 @@ body::before {
   content: "";
   position: fixed;
   inset: 0 0 auto 0;
-  height: 44px;
+  height: 48px;
   z-index: 1000;
   pointer-events: none;
   image-rendering: pixelated;
-  background: url("#{$x}/lights.svg") repeat-x 0 0 / auto 44px;
+  background: url("#{$x}/lights.svg") repeat-x 0 0 / auto 48px;
   animation: ny-twinkle 2.4s ease-in-out infinite alternate;
 }
 @keyframes ny-twinkle { from { opacity: 0.7; } to { opacity: 1; } }
 
-// ---------- Снегопад (элементы создаёт компонент Snow) ----------
+// ---------- Снегопад (компонент Snow) ----------
 #snow {
   position: fixed;
   inset: 0;
@@ -118,21 +119,28 @@ body::before {
 @keyframes ny-sway { from { translate: -14px 0; } to { translate: 14px 0; } }
 
 // ---------- Левая панель ----------
-.left.sidebar {
-  background: rgba(21, 26, 46, 0.92);
+// селектор с #quartz-body — иначе Quartz перебивает отступы и высоту
+#quartz-body .left.sidebar {
+  position: sticky;
+  top: 1.4rem;
+  align-self: start;
+  height: fit-content;
+  box-sizing: border-box;
+  margin: 2.8rem 1.6rem 0 0;
+  padding: 1.5rem 1.3rem 1.6rem;
+  gap: 1.1rem;
+  background: rgba(21, 26, 46, 0.94);
   border: 1px solid var(--ny-line);
   border-radius: 28px;
-  padding: 1.4rem 1.2rem 1.6rem;
-  margin-top: 2.2rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 
   // снежная шапка
   &::before {
     content: "";
     position: absolute;
-    top: -28px; left: -8px; right: -8px;
-    height: 48px;
-    background: url("#{$x}/cap.svg") no-repeat 0 0 / 100% 100%;
+    top: -38px; left: -10px; right: -10px;
+    height: 62px;
+    background: $cap no-repeat 0 0 / 100% 100%;
     pointer-events: none;
     filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
   }
@@ -152,8 +160,16 @@ body::before {
       linear-gradient(#6b7699, #6b7699) no-repeat 50% 0 / 2px 114px,
       linear-gradient(#6b7699, #6b7699) no-repeat 84% 0 / 2px 74px;
   }
-  .search > .search-button { border-radius: 999px; border: 2px solid var(--lightgray); }
-  .darkmode .toggle, .darkmode label { border-radius: 999px; }
+
+  .page-title { margin: 0; font-size: 1.5rem; white-space: nowrap; }
+  .toc h3, .toc-header h3 { font-family: var(--bodyFont), sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 0; }
+}
+
+#quartz-body .search .search-button {
+  border-radius: 999px;
+  border: 1.5px solid var(--lightgray);
+  background: transparent;
+  padding: 0.6rem 1.1rem;
 }
 
 // название сайта с пиксельной ёлочкой
@@ -172,14 +188,23 @@ body::before {
 }
 
 // ---------- Заголовки ----------
-article > h1,
+// верхний заголовок страницы — маленький, голубой
 .article-title {
-  color: #fff;
-  font-size: 3rem;
+  color: var(--secondary);
+  font-size: 2rem;
   line-height: 1.1;
-  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+  margin-bottom: 0.2rem;
 }
-article h2 { color: var(--secondary); }
+// заголовок из markdown — огромный, белый
+article h1 {
+  color: #fff;
+  font-size: 4.2rem;
+  line-height: 1.05;
+  margin: 1.6rem 0 1.2rem;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+}
+article h2 { color: var(--secondary); font-size: 2rem; margin-top: 2rem; }
+body[data-slug="index"] article > p { font-size: 1.3rem; line-height: 1.7; color: var(--darkgray); }
 
 // ---------- Ссылки и меню ----------
 a.internal { transition: background-color 0.2s ease, color 0.2s ease; }
@@ -191,16 +216,16 @@ a.internal { transition: background-color 0.2s ease, color 0.2s ease; }
 body[data-slug="index"] article > ul {
   list-style: none;
   padding: 0;
-  margin: 2.2rem 0 1.5rem;
+  margin: 2.4rem 0 1.5rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 2.2rem 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2.4rem 1rem;
 
   > li {
     position: relative;
     margin: 0;
-    padding: 1.5rem 1rem 0.85rem 1.1rem;
-    min-height: 84px;
+    padding: 1.8rem 1rem 0.9rem 1.2rem;
+    min-height: 88px;
     display: flex;
     align-items: center;
     border: 1px solid var(--ny-line);
@@ -213,17 +238,17 @@ body[data-slug="index"] article > ul {
     &:nth-child(3n) { border-left-color: var(--ny-gold); }
     &:hover { transform: translateY(-3px); border-color: var(--ny-ice); }
 
-    // сугроб
+    // сугроб: нависает над карточкой и заходит на неё
     &::before {
       content: "";
       position: absolute;
-      top: -20px; left: -6px; right: -6px;
-      height: 36px;
+      top: -28px; left: -7px; right: -7px;
+      height: 54px;
       pointer-events: none;
-      background: url("#{$x}/cap.svg") no-repeat 0 0 / 100% 100%;
+      background: $cap no-repeat 0 0 / 100% 100%;
       filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
     }
-    a.internal { display: block; font-weight: 700; background: transparent; padding: 0; }
+    a.internal { display: block; font-weight: 700; font-size: 1.15rem; line-height: 1.3; background: transparent; padding: 0; }
   }
 }
 
@@ -235,15 +260,16 @@ blockquote { border-left: 4px solid var(--ny-pine); border-radius: 0 8px 8px 0; 
 @media (max-width: 1100px) {
   :root[saved-theme="dark"]::after {
     background:
-      url("#{$x}/snowman.svg") no-repeat left 3% bottom 40px / 56px 95px,
+      url("#{$x}/snowman.svg") no-repeat left 3% bottom 40px / 56px auto,
       url("#{$x}/hill.svg") no-repeat 0 100% / 100% 110px;
   }
-  .left.sidebar::after { display: none; }
+  #quartz-body .left.sidebar::after { display: none; }
 }
 @media (max-width: 800px) {
   #snow i:nth-child(n + 50) { display: none; }
   :root[saved-theme="dark"] body::after { opacity: 0.5; }
-  article > h1, .article-title { font-size: 2.2rem; }
+  article h1 { font-size: 2.6rem; }
+  .article-title { font-size: 1.6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   body::before, body::after { animation: none; }
