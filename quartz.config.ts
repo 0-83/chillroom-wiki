@@ -13,8 +13,9 @@ const config: QuartzConfig = {
     ignorePatterns: ["private", "templates"],
     theme: {
       typography: {
-        header: "Schibsted Grotesk",
-        body: "Source Sans Pro",
+        header: "Pixelify Sans",
+        title: "Pixelify Sans",
+        body: "Nunito",
         code: "IBM Plex Mono",
       },
       colors: {
