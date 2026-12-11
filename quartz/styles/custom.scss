@@ -78,10 +78,16 @@ html[saved-theme]:root {
 ::selection { background: var(--ny-gold); color: #3a2a00; }
 html { scrollbar-color: var(--ny-gold) transparent; scrollbar-width: thin; }
 
-h1, h2, h3, h4, h5, h6, .page-title, .page-title a {
+.page-title, .page-title a, .article-title, article h1, article h2 {
   font-family: var(--headerFont), "Pixelify Sans", monospace;
   letter-spacing: 0.02em;
 }
+// мелкие заголовки и шапки таблиц пиксельным шрифтом плохо читаются
+article h3, article h4, article h5, article h6, thead th {
+  font-family: var(--bodyFont), "Nunito", sans-serif;
+  letter-spacing: 0;
+}
+h1, h2, h3, h4, h5, h6 { scroll-margin-top: 5rem; }
 
 // ---------- Небо, свечение, звёзды, луна ----------
 :root {
@@ -130,15 +136,17 @@ h1, h2, h3, h4, h5, h6, .page-title, .page-title a {
 }
 
 // ---------- Сцена: сугроб, снеговик, крипер, леденцы, ёлка ----------
-// Первым в списке идёт $img-ground — он рисуется ПОВЕРХ остального.
+// Сцена лежит ПОВЕРХ контента (pointer-events: none), поэтому светлый
+// сугроб больше не «съедает» текст: страница уходит под снег.
+// Первым в списке идёт $img-ground — он рисуется поверх остального.
 // Горизонт (верх сугроба) ≈ 4.0–4.3vw, объекты стоят на 3.65–3.85vw,
 // то есть чуть «вросли» в снег и ни один не висит в воздухе.
-:root::after {
+#quartz-root::after {
   content: "";
   position: fixed;
   inset: auto 0 0 0;
   height: 28vw;
-  z-index: 0;
+  z-index: 6;
   pointer-events: none;
   image-rendering: pixelated;
   background:
@@ -147,7 +155,9 @@ h1, h2, h3, h4, h5, h6, .page-title, .page-title a {
     $img-candy-r no-repeat left 60.3vw bottom 3.7vw / 2.6vw auto,
     $img-candy no-repeat left 56.55vw bottom 3.7vw / 2.52vw auto,
     $img-creeper no-repeat left 50vw bottom 3.65vw / 4.35vw auto,
-    $img-snowman no-repeat left 6vw bottom 3.85vw / 5.5vw auto;
+    $img-snowman no-repeat left 6vw bottom 3.85vw / 5.5vw auto,
+    // текст плавно уходит в небо, не упираясь в сугроб
+    linear-gradient(to top, #1c2d54 0, rgba(28, 45, 84, 0.94) 4.2vw, rgba(28, 45, 84, 0) 11vw) no-repeat 0 100% / 100% 11vw;
 }
 
 // ---------- Страница и раскладка (десктоп) ----------
@@ -161,7 +171,7 @@ h1, h2, h3, h4, h5, h6, .page-title, .page-title a {
     max-width: none !important;
     width: 100% !important;
     margin: 0 !important;
-    padding: 3.4rem 0 0 !important;
+    padding: 3.4rem 0 10vw !important;
     box-sizing: border-box;
   }
   #quartz-root > #quartz-body {
@@ -171,7 +181,8 @@ h1, h2, h3, h4, h5, h6, .page-title, .page-title a {
   }
   #quartz-body > .right.sidebar { display: none !important; }
   #quartz-body > .center,
-  #quartz-body > footer {
+  #quartz-body > footer,
+  #quartz-root > footer {
     display: block !important;
     box-sizing: border-box;
     width: auto !important;
@@ -180,6 +191,8 @@ h1, h2, h3, h4, h5, h6, .page-title, .page-title a {
     margin: 0 0 0 21.4rem !important;
   }
   #quartz-body .page-header { margin: 0.4rem 0 0.6rem; }
+  // если подвал лежит внутри .center — отступ уже есть у родителя
+  #quartz-body > .center footer { margin: 0 !important; max-width: none !important; }
 }
 
 // ---------- Гирлянда ----------
@@ -187,11 +200,14 @@ body::before {
   content: "";
   position: fixed;
   inset: 0 0 auto 0;
-  height: 3.33rem;
+  height: 4.6rem;
   z-index: 1000;
   pointer-events: none;
   image-rendering: pixelated;
-  background: $img-lights repeat-x 0 0 / auto 3.33rem;
+  // тёмная подложка: текст не «просвечивает» между лампочками при прокрутке
+  background:
+    $img-lights repeat-x 0 0 / auto 3.33rem,
+    linear-gradient(180deg, #070a18 0%, rgba(8, 12, 27, 0.96) 62%, rgba(8, 12, 27, 0) 100%) no-repeat 0 0 / 100% 4.6rem;
   animation: ny-twinkle 2.4s ease-in-out infinite alternate;
 }
 @keyframes ny-twinkle { from { opacity: 0.78; } to { opacity: 1; } }
@@ -245,7 +261,7 @@ body::before {
     position: fixed !important;
     top: 5.8rem;
     left: 3.25rem;
-    z-index: 3;
+    z-index: 7;
     width: 15.75rem !important;
     height: fit-content !important;
     max-height: none !important;
@@ -283,35 +299,33 @@ body::before {
       .toc-header h3, h3 { font-family: var(--bodyFont), sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0; color: #eef3ff; }
       .fold { transform: rotate(-90deg) !important; }
     }
-    .toc-content { margin: 0.9rem 0 0 !important; }
-    .toc-content li { margin: 0.3rem 0; padding-left: 0 !important; }
-    .toc-content li > a {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.8rem 1rem;
-      border-radius: 0.35rem;
-      border-left: 0.17rem solid transparent;
-      color: #c9d3ee !important;
+    .toc-content { margin: 0.7rem 0 0 !important; }
+  }
+}
+
+// оглавление: пункты в экране светлее и с жёлтой полоской
+@media (min-width: 1200px) {
+  #quartz-root .toc a {
+    display: block;
+    padding: 0.45rem 0.8rem;
+    margin: 0.1rem 0;
+    border-left: 0.17rem solid transparent;
+    border-radius: 0.3rem;
+    color: #c9d3ee !important;
+    opacity: 0.6 !important;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    background: transparent !important;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+    &:hover { opacity: 1 !important; }
+    &.in-view {
       opacity: 1 !important;
-      font-size: 0.95rem;
-      background: transparent;
-      &::before {
-        content: "";
-        flex: none;
-        width: 1.15rem; height: 1.15rem;
-        background: $img-flake-b no-repeat center / contain;
-        image-rendering: pixelated;
-      }
-    }
-    .toc-content li.depth-0 > a {
-      background: rgba(255, 255, 255, 0.1);
-      border-left-color: #ffd23f;
       color: #fff !important;
-      font-weight: 700;
-      &::before { background-image: $img-star; }
+      border-left-color: #ffd23f;
+      background: rgba(255, 255, 255, 0.07) !important;
     }
   }
+  #quartz-root .toc-content { scrollbar-width: thin; scrollbar-color: rgba(255, 210, 63, 0.55) transparent; }
 }
 
 // название сайта с пиксельной ёлочкой
@@ -481,6 +495,71 @@ body[data-slug="index"] .popover { display: none !important; }
 pre { border-radius: 10px; border: 1px solid var(--lightgray); }
 blockquote { border-left: 4px solid var(--ny-pine); border-radius: 0 8px 8px 0; }
 
+// ---------- Таблицы ----------
+// Раньше колонки сжимались до букв из-за overflow-wrap; теперь слова не рвутся,
+// а слишком широкая таблица прокручивается внутри своего блока.
+#quartz-body article .table-container { overflow-x: auto; max-width: 100%; margin: 1.2rem 0; }
+#quartz-body article table {
+  width: 100%;
+  min-width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.95rem;
+}
+#quartz-body article .table-container table { margin: 0; }
+#quartz-body article th,
+#quartz-body article td {
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  border-bottom: 1px solid var(--ny-line);
+  vertical-align: middle;
+  text-align: left;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+#quartz-body article thead th {
+  background: rgba(90, 209, 255, 0.12);
+  color: var(--secondary);
+  font-weight: 800;
+  white-space: nowrap;
+  border-bottom: 0.12rem solid rgba(90, 209, 255, 0.45);
+}
+#quartz-body article tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.03); }
+#quartz-body article tbody tr:hover { background: rgba(90, 209, 255, 0.08); }
+#quartz-body article td:first-child { font-weight: 700; color: #fff; }
+#quartz-body article td img { image-rendering: pixelated; box-shadow: none; border-radius: 0; vertical-align: middle; }
+
+// ---------- Украшения текста ----------
+#quartz-body .article-title { text-shadow: 0 0 0.7rem rgba(90, 209, 255, 0.45); }
+#quartz-body article h2 {
+  padding-bottom: 0.35rem;
+  border-bottom: 2px dashed rgba(90, 209, 255, 0.28);
+}
+#quartz-body article h3 { color: var(--ny-gold); font-weight: 800; font-size: 1.15rem; }
+article ul > li::marker { color: var(--ny-gold); }
+article ol > li::marker { color: var(--ny-ice); font-weight: 700; }
+article :not(pre) > code {
+  background: rgba(90, 209, 255, 0.12);
+  color: #bfe9ff;
+  border: 1px solid rgba(90, 209, 255, 0.2);
+  border-radius: 0.3rem;
+  padding: 0.05rem 0.35rem;
+}
+article hr {
+  border: 0;
+  height: 0.3rem;
+  margin: 2rem 0;
+  background: repeating-linear-gradient(90deg, #34406a 0 0.5rem, transparent 0.5rem 1rem);
+}
+article p > img, article > img, article figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.35rem;
+  box-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.45);
+}
+article .callout { border-radius: 0.5rem; }
+
 // ============================================================================
 // МОБИЛЬНЫЕ И ПЛАНШЕТЫ (< 1200px)
 // Левая панель — обычный блок над контентом, а не закреплённый слева.
@@ -515,6 +594,9 @@ blockquote { border-left: 4px solid var(--ny-pine); border-radius: 0 8px 8px 0; 
     .toc, .explorer { display: none; }
   }
 
+  #quartz-root > footer, #quartz-body > footer { max-width: 100% !important; margin: 0 !important; }
+  #quartz-body article th, #quartz-body article td { padding: 0.55rem 0.7rem; }
+
   // типографика под rem = 16px
   #quartz-body .article-title { font-size: 1.6rem !important; }
   #quartz-body article h1:not(.article-title) { font-size: 2.2rem !important; margin: 1rem 0 0.8rem; }
@@ -543,14 +625,16 @@ blockquote { border-left: 4px solid var(--ny-pine); border-radius: 0 8px 8px 0; 
   }
 
   // сцена: размеры в px, чтобы ничего не «уплывало» и не обрезалось
-  :root::after {
+  #quartz-root::after {
     height: 200px;
     background:
       $img-ground no-repeat 0 100% / 100% 90px,
       $img-tree no-repeat right 3% bottom 64px / 76px auto,
-      $img-creeper no-repeat left 36% bottom 61px / 34px auto,
-      $img-snowman no-repeat left 4% bottom 63px / 44px auto;
+      $img-snowman no-repeat left 4% bottom 63px / 44px auto,
+      linear-gradient(to top, #1c2d54 0, rgba(28, 45, 84, 0.94) 70px, rgba(28, 45, 84, 0) 150px) no-repeat 0 100% / 100% 150px;
   }
+  // гирлянда на телефоне: подложка пропорциональна
+  body::before { height: 4.2rem; background-size: auto 3.33rem, 100% 4.2rem; }
 }
 
 @media (max-width: 800px) {
