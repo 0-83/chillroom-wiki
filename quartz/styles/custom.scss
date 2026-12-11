@@ -560,6 +560,77 @@ article p > img, article > img, article figure img {
 }
 article .callout { border-radius: 0.5rem; }
 
+// ---------- «Зачарования»: ровная таблица, крупные иконки, цвет по редкости ----------
+// Таблицы с 5+ колонками: фиксированная сетка, текст слева, остальное по центру.
+#quartz-body article table:has(thead th:nth-child(5)) {
+  table-layout: fixed;
+  min-width: 44rem;
+  th, td { text-align: center; vertical-align: middle; }
+  th:nth-child(1), td:nth-child(1),
+  th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th:nth-child(1) { width: 22%; }
+  th:nth-child(2) { width: 36%; }
+  th:nth-child(3) { width: 18%; }
+  th:nth-child(4) { width: 10%; }
+  th:nth-child(5) { width: 14%; }
+}
+
+// иконки предметов: крупные, чёткие, с мягкой тенью
+#quartz-body article td img {
+  width: 2.6rem;
+  height: 2.6rem;
+  max-width: none;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0.15rem 0.3rem rgba(0, 0, 0, 0.6));
+  transition: transform 0.15s ease;
+}
+#quartz-body article tbody tr:hover td img { transform: scale(1.14); }
+
+// ---------- РЕДКОСТЬ ЗАЧАРОВАНИЙ (только SCSS, без скриптов) ----------
+// Меняйте только эти три числа. Считайте строки таблицы сверху вниз с 1 (шапка не в счёт):
+$ench-common-last: 12;  // номер строки «Пламенное касание» — последнее обычное
+$ench-rare-last: 20;    // номер строки «Бритва» — последнее редкое
+$ench-epic-last: 28;    // номер строки «Импульс» — последнее эпическое
+                        // всё, что ниже (до «Эффективность +»), — легендарное
+
+@mixin rar($color, $rgb) {
+  --rc: #{$color};
+  --rc-rgb: #{$rgb};
+}
+
+body[data-slug*="Зачарования"] #quartz-body article tbody {
+  // по умолчанию все строки — обычные
+  tr {
+    @include rar(#e6ecf8, "230, 236, 248");
+    background: linear-gradient(90deg, rgba(var(--rc-rgb), 0.12), rgba(var(--rc-rgb), 0) 55%) !important;
+    &:hover { background: linear-gradient(90deg, rgba(var(--rc-rgb), 0.22), rgba(var(--rc-rgb), 0.04) 60%) !important; }
+    td:first-child {
+      color: var(--rc) !important;
+      font-weight: 800;
+      padding-left: 1.1rem;
+      box-shadow: inset 0.2rem 0 0 var(--rc);
+      text-shadow: 0 0 0.5rem rgba(var(--rc-rgb), 0.35);
+    }
+  }
+  // с этой строки и ниже — редкие
+  tr:nth-child(n + #{$ench-common-last + 1}) { @include rar(#4da8ff, "77, 168, 255"); }
+  // эпические
+  tr:nth-child(n + #{$ench-rare-last + 1}) { @include rar(#c77dff, "199, 125, 255"); }
+  // легендарные (с пульсирующим свечением)
+  tr:nth-child(n + #{$ench-epic-last + 1}) {
+    @include rar(#ffb52e, "255, 181, 46");
+    td:first-child { animation: ny-legend 2.6s ease-in-out infinite alternate; }
+  }
+}
+@keyframes ny-legend {
+  from { text-shadow: 0 0 0.4rem rgba(255, 181, 46, 0.55); }
+  to   { text-shadow: 0 0 1rem rgba(255, 214, 120, 0.95), 0 0 0.3rem rgba(255, 181, 46, 0.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-slug*="Зачарования"] #quartz-body article tbody tr td:first-child { animation: none !important; }
+}
+
 // ============================================================================
 // МОБИЛЬНЫЕ И ПЛАНШЕТЫ (< 1200px)
 // Левая панель — обычный блок над контентом, а не закреплённый слева.
